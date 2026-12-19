@@ -21,6 +21,8 @@ Using a Windows PC? Follow [`windows/GETTING_STARTED.md`](windows/GETTING_STARTE
 
 Using Linux? Follow [`linux/GETTING_STARTED.md`](linux/GETTING_STARTED.md), a step-by-step setup for Linux desktops and servers that needs no git (ZIP download, keyring token, first run).
 
+Using git? Run `git clone https://github.com/thatotheritguy/trackrabbit-tools.git`, then follow your system's guide above, skipping the ZIP download (git clone, token, first run). Update with `git pull`.
+
 ## Keep your SOPs in online docs the AI can read
 
 The skill knows Track Rabbit, not how **your** organization runs it: how you name and build events, your fees and late-fee cutoff, who gets credits, how you handle licenses and memberships. That comes from your SOPs (standard operating procedures).
