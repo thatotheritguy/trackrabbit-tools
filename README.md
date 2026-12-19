@@ -15,6 +15,8 @@ Built with AI: the code and docs were written with [Claude Code](https://claude.
 | [`linux/`](linux/README.md) | `get_token.sh` (bash + curl token setup, desktop keyring via Secret Service) and a step-by-step Linux guide |
 | [`AGENTS.md`](AGENTS.md) | Pointer for other AI coding agents (Codex, Cursor, Copilot, ...) |
 
+**New here? Start with [QUICKSTART.md](QUICKSTART.md)**: install Claude Code, say "set up the skill", and Claude walks you through the rest in about 10 minutes (tested on Windows and Linux; macOS not yet).
+
 Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup for macOS that needs no git (ZIP download, Keychain token, first run).
 
 Using a Windows PC? Follow [`windows/GETTING_STARTED.md`](windows/GETTING_STARTED.md), a step-by-step setup for Windows 10/11 that needs no git (ZIP download, Credential Manager token, first run).
