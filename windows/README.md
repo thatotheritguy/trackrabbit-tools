@@ -29,7 +29,7 @@ The tools look for the token in this order: the `TRACKRABBIT_API_KEY` env var, t
 
 - **Credential Manager (default)**: encrypted with your Windows login, stored for this PC only. `pull.py` and `event_config.py` find it automatically. See it in Control Panel > Credential Manager > Windows Credentials > Generic, or `cmdkey /list:trackrabbit`. Remove it with `cmdkey /delete:trackrabbit`.
 - **File (`-File`)**: plaintext, inside your user profile, which only your account (and administrators) can read. Fine on a laptop with BitLocker.
-- **Bitwarden Secrets Manager**: `py reports\get_token.py --bws <project-id>`, then run the tools under `bws run`. See [reports/README.md](../reports/README.md#saving-the-token-to-bitwarden-secrets-manager).
+- **Bitwarden Secrets Manager**: `py reports\get_token.py --bws <project-id>`, then run the tools under `bws run`. See [reports/README.md](../reports/README.md#saving-the-token-to-bitwarden-secrets-manager). Tested on Windows. Using one token on several computers: see the same section.
 - **Your own password manager**: set `TRACKRABBIT_API_KEY` from it when you run the tools, e.g. `$env:TRACKRABBIT_API_KEY = (bw get password "Track Rabbit token")`.
 
 Tokens are personal: each person runs `get_token.ps1` with their own Track Rabbit login. Never share one. A token has the same rights as your login. If one leaks, delete it in Track Rabbit and run the script again.

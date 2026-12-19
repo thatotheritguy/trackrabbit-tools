@@ -30,6 +30,7 @@ Walk the user through these in order. One step at a time: say what the step is f
    - Windows: `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1`
    - Linux desktop: `bash linux/get_token.sh` (needs `secret-tool`; on a server without a keyring add `--file`)
    - Bitwarden Secrets Manager users: `python3 reports/get_token.py --bws <project-id>`, then they must quit and restart Claude Code as `bws run --project-id <project-id> -- claude` so the token reaches the scripts.
+   - **Token already in Bitwarden from another computer?** Don't create a new one (that replaces the token for every computer and leaves the old one active in Track Rabbit). Instead: install `bws`, set `BWS_ACCESS_TOKEN` (ideally this computer's own machine account with read access), and restart Claude Code as `bws run --project-id <project-id> -- claude`.
 
    Explain: it logs in once, creates a personal API token named after the computer, and stores it in the system's password store; the password isn't kept. When they say it's done, run step 2 again.
 

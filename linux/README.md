@@ -22,7 +22,7 @@ The tools look for the token in this order: the `TRACKRABBIT_API_KEY` env var, t
 
 - **Keyring (default)**: encrypted, unlocked when you log in to your desktop. `pull.py` and `event_config.py` find it automatically. By hand: `secret-tool lookup service trackrabbit`. Remove it with `secret-tool clear service trackrabbit`.
 - **File (`--file`)**: plaintext but chmod 600. Use it on headless servers and over SSH, where there is usually no unlocked keyring.
-- **Bitwarden Secrets Manager**: `python3 reports/get_token.py --bws <project-id>`, then run the tools under `bws run`. See [reports/README.md](../reports/README.md#saving-the-token-to-bitwarden-secrets-manager). **Untested on Linux.**
+- **Bitwarden Secrets Manager**: `python3 reports/get_token.py --bws <project-id>`, then run the tools under `bws run`. See [reports/README.md](../reports/README.md#saving-the-token-to-bitwarden-secrets-manager). Tested on Linux. Using one token on several computers: see the same section.
 
 Tokens are personal: each person runs `get_token.sh` with their own Track Rabbit login. Never share one. A token has the same rights as your login. If one leaks, delete it in Track Rabbit and run the script again.
 
