@@ -15,11 +15,11 @@ Built with AI: the code and docs were written with [Claude Code](https://claude.
 | [`linux/`](linux/README.md) | `get_token.sh` (bash + curl token setup, desktop keyring via Secret Service) and a step-by-step Linux guide |
 | [`AGENTS.md`](AGENTS.md) | Pointer for other AI coding agents (Codex, Cursor, Copilot, ...) |
 
-Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup that needs no git (ZIP download, Keychain token, first run).
-
-Using Linux? Follow [`linux/GETTING_STARTED.md`](linux/GETTING_STARTED.md) (git clone or ZIP, keyring token, first run).
+Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup for macOS that needs no git (ZIP download, Keychain token, first run).
 
 Using a Windows PC? Follow [`windows/GETTING_STARTED.md`](windows/GETTING_STARTED.md), a step-by-step setup for Windows 10/11 that needs no git (ZIP download, Credential Manager token, first run).
+
+Using Linux? Follow [`linux/GETTING_STARTED.md`](linux/GETTING_STARTED.md), a step-by-step setup for Linux desktops and servers that needs no git (ZIP download, keyring token, first run).
 
 ## Keep your SOPs in online docs the AI can read
 
