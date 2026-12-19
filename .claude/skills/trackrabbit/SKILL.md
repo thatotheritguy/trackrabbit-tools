@@ -11,9 +11,40 @@ This skill works for any Track Rabbit organization. It knows the API and has rea
 
 Read `~/.config/trackrabbit/org.md` (on Windows `%USERPROFILE%\.config\trackrabbit\org.md`). It lives outside the repo so it survives updates. Its format is [org.example.md](org.example.md).
 
-- **File missing, or it has no organization:** run `scripts/event_config.py orgs` to list the organizations the user's login belongs to, and ask which one to use. Ask for a short name for it too.
-- **No SOP links in the file:** ask the user, once per task, for links to their SOP documents: event setup, late-fee or cutoff procedures, roster/credits/refunds, licensing or membership, anything else about how they use Track Rabbit. Say that online docs the AI can read (Google Docs, a web page, Notion, ...) work best, because the live version is read every time. If they have none, continue without and say so.
-- **Offer to save** what they told you to the org file (create it from org.example.md). Only write it when the user agrees.
+- **File missing, or the user asks to set up / says it's their first time:** run **First-time setup** below before the task.
+- **File present but no SOP links:** ask once per task for SOP links (setup step 5), then continue. If they have none, continue without and say so.
+
+## First-time setup
+
+Walk the user through these in order. One step at a time: say what the step is for, do or ask for it, confirm it worked, then move on. Skip any step that's already done. Keep it plain; the user may not be technical.
+
+1. **Python.** Run `python3 --version` (Windows: `py --version`). Needs 3.9 or newer. If missing, give the install for their OS: macOS `xcode-select --install` or python.org; Windows `winget install Python.Python.3.12` (then use `py`, not `python3`); Linux `sudo apt install python3` / `sudo dnf install python3`. If they just installed it, they may need to restart Claude Code.
+
+2. **Token check.** Run `python3 .claude/skills/trackrabbit/scripts/event_config.py orgs` (Windows: `py` instead of `python3`). It prints only organization ids and names, never the token.
+   - Lists organizations: the token works. Go to step 4.
+   - `No token`: go to step 3.
+   - `Token was not accepted`: the saved token is wrong or deleted in Track Rabbit. Go to step 3 to make a new one.
+
+3. **Create the token.** The user runs this **themselves, in a separate terminal window** opened in the repo folder, because it asks for their Track Rabbit password. Never ask for the password, never run the script for them, and never have them paste the token into chat. Give the one command for their system:
+   - macOS: `bash mac/get_token.sh --keychain`
+   - Windows: `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1`
+   - Linux desktop: `bash linux/get_token.sh` (needs `secret-tool`; on a server without a keyring add `--file`)
+   - Bitwarden Secrets Manager users: `python3 reports/get_token.py --bws <project-id>`, then they must quit and restart Claude Code as `bws run --project-id <project-id> -- claude` so the token reaches the scripts.
+
+   Explain: it logs in once, creates a personal API token named after the computer, and stores it in the system's password store; the password isn't kept. When they say it's done, run step 2 again.
+
+4. **Organization.** From the `orgs` list: if their login administers one organization, confirm it by name; if several, ask which. Ask for a short name to use for it. Then run `scripts/event_config.py list --org <id>` and show the next few upcoming events so they can see it working.
+
+5. **SOP documents.** Explain that the skill knows Track Rabbit, not how *their* organization runs it, and that it follows their SOPs. Ask for links to whatever they have: event setup (race weekends, volunteer sign-ups, schools, license, membership), the late-fee cutoff and other dated changes, rosters/credits/refunds, anything else. Online docs the AI can read work best (Google Docs, web pages), because the live version is read every time.
+   - **Open each link now** (step 1 below) and confirm by its title.
+   - Google Doc won't open: Google Drive isn't connected or their account lacks access. Tell them to connect Google Drive at claude.ai **Settings > Connectors** (same Claude account), restart Claude Code, and make sure the Google account they connected can view the doc. Retry after.
+   - None yet: fine. Say the skill will work from the API and what they tell it, and will ask rather than guess procedures. Suggest writing their SOPs into a Google Doc later.
+
+6. **Rules (optional).** Tell them the defaults: read-only, nothing published unless they say so, only events Claude created get edited. Ask if they want anything different for their org; most people keep the defaults.
+
+7. **Save.** Show the org file you'll write (from org.example.md: name, org id, SOP links with what each covers, rules) and write it to `~/.config/trackrabbit/org.md` once they agree.
+
+8. **Done.** Summarize what's set up and suggest a first prompt, e.g. "list our upcoming events" or "check next month's event against our SOP".
 
 ## Step 1: read the SOPs live
 

@@ -65,7 +65,7 @@ cd trackrabbit-tools
 claude
 ```
 
-Ask "list our upcoming events". The first time, Claude finds your organization, asks for your SOP links, and offers to save them in `~/.config/trackrabbit/org.md`. More prompts: [.claude/skills/trackrabbit/README.md](../.claude/skills/trackrabbit/README.md).
+The first time, say **"set up the skill"**: Claude confirms your token and organization, asks for your SOP links and checks it can open them, then saves them in `~/.config/trackrabbit/org.md`. After that, ask things like "list our upcoming events". More prompts: [.claude/skills/trackrabbit/README.md](../.claude/skills/trackrabbit/README.md).
 
 The skill is **read-only** by default and never publishes an event unless you tell it to.
 

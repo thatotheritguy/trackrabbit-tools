@@ -16,7 +16,7 @@ Claude loads the skill automatically when you start `claude` from the repo root 
 
 ### First run
 
-- "Set up the skill for our organization." (Claude finds your org and asks for your SOP links.)
+- "Set up the skill." Claude walks you through first-time setup: Python, your token (you run one command in your own terminal), your organization, your SOP links (it checks it can open each one), then saves your org file.
 - "Here are our SOPs: <link> covers event setup, <link> covers the late-fee cutoff. Save them."
 
 ### Look things up

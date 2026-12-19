@@ -106,7 +106,7 @@ Claude Code does **not** install Python. Do steps 3 and 4 first: the skill runs 
    claude
    ```
 
-3. Ask things like "list our upcoming events" or "check next month's race event against our SOP". More example prompts: [.claude/skills/trackrabbit/README.md](../.claude/skills/trackrabbit/README.md).
+3. The first time, say **"set up the skill"**: Claude confirms your token and organization, asks for your SOP links and saves them. After that, ask things like "list our upcoming events" or "check next month's race event against our SOP". More example prompts: [.claude/skills/trackrabbit/README.md](../.claude/skills/trackrabbit/README.md).
 
 The skill is **read-only** by default. It won't change anything in Track Rabbit unless you explicitly ask for a specific change, and it never publishes an event unless you tell it to publish that event.
 
