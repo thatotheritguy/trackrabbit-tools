@@ -18,6 +18,18 @@ Run once per machine. It prompts for your Track Rabbit email and password, creat
 
 On a Mac, or without Python, use [`../mac/get_token.sh`](../mac/README.md) instead.
 
+## Saving the token to Bitwarden Secrets Manager
+
+If you use [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/), store the token there instead of in a file:
+
+```sh
+export BWS_ACCESS_TOKEN=...            # machine account with write access to the project
+./get_token.py --bws <project-id>      # creates (or updates) the secret TRACKRABBIT_API_KEY
+bws run --project-id <project-id> -- python pull.py --start 2026-01-01 --end 2027-01-01
+```
+
+Needs the `bws` CLI. `--bws-key NAME` picks a different secret name. Rerunning updates the existing secret instead of making a duplicate. The token is never printed, but `bws` only accepts it as a command-line argument, so it is briefly visible in the process list to admins on a shared machine.
+
 ## Output
 
 Output goes to `data/<org>_<start>_<end>/`:

@@ -53,7 +53,7 @@ Don't copy the skill into `~/.claude/skills`. Its scripts use paths relative to 
 
 - **Read-only.** The skill and scripts only send GET requests unless you explicitly ask for a specific change.
 - **Nothing gets published** unless you tell it to publish that event. New events are created unpublished.
-- **Your token stays on your machine** (Keychain, Credential Manager or a local file). You type your Track Rabbit password into the token script yourself, never into the AI.
+- **Your token stays on your machine** (Keychain, Credential Manager or a local file), or in your Bitwarden Secrets Manager (`reports/get_token.py --bws <project-id>`). You type your Track Rabbit password into the token script yourself, never into the AI.
 - **Pulled data is personal data.** Rosters and reports contain names, emails, addresses and payments. They go to `reports/data/`, which git ignores. Don't share them.
 
 The Track Rabbit API is broader than what Track Rabbit documents for organizations. Check with Track Rabbit before using write endpoints on your live organization.

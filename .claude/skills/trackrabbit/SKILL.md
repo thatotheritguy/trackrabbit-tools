@@ -36,7 +36,7 @@ The user's org file may relax these rules for their organization (`Rules` sectio
 
 ## Access
 
-- Token: `TRACKRABBIT_API_KEY`, else `~/.config/trackrabbit/token`, else the macOS Keychain item or Windows Credential Manager generic credential `trackrabbit`. The user creates it with `reports/get_token.py`, `mac/get_token.sh [--keychain]` or `windows/get_token.ps1`, typing their own login. Never ask for their password and never print the token. On Windows run Python as `py` or `python`, not `python3`.
+- Token: `TRACKRABBIT_API_KEY` (also how Bitwarden Secrets Manager supplies it: `reports/get_token.py --bws <project-id>` saves it there, then run tools under `bws run --project-id <id> -- ...`; never `bws secret get`, it prints the value), else `~/.config/trackrabbit/token`, else the macOS Keychain item or Windows Credential Manager generic credential `trackrabbit`. The user creates it with `reports/get_token.py`, `mac/get_token.sh [--keychain]` or `windows/get_token.ps1`, typing their own login. Never ask for their password and never print the token. On Windows run Python as `py` or `python`, not `python3`.
 - Header is `x-api-key`. A bad token silently runs anonymous, so the scripts check `GET /api/User/loggedIn` is `true`.
 - Organization: `--org`, else `TRACKRABBIT_ORG`, else the single org the login administers. Pass `--org` from the org file.
 - API docs: https://www.trackrabbit.com/swagger/index.html (spec `/swagger/v1/swagger.json`). Endpoint map and lessons learned: [references/api.md](references/api.md).
