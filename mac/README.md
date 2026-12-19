@@ -2,7 +2,7 @@
 
 **New on a Mac? Start with [GETTING_STARTED.md](GETTING_STARTED.md)**: a step-by-step setup guide that doesn't need git.
 
-macOS tooling for the Track Rabbit tools. Everything here works on a stock Mac (bash 3.2, curl, plutil). The scripts also run on Linux.
+macOS tooling for the Track Rabbit tools. Everything here works on a stock Mac (bash 3.2, curl, plutil). On Linux, use [`../linux/`](../linux/README.md) instead (desktop keyring support).
 
 **After setup, the real tools are elsewhere:**
 - **Reports:** [reports/README.md](../reports/README.md). `pull.py` pulls events, registrations, transactions and rosters into CSV and SQLite.

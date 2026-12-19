@@ -12,9 +12,12 @@ Built with AI: the code and docs were written with [Claude Code](https://claude.
 | [`reports/`](reports/README.md) | `pull.py`: pulls an organization's events, reports and rosters into CSV + SQLite. `get_token.py`: token setup with Python |
 | [`mac/`](mac/README.md) | `get_token.sh` (bash + curl token setup, Keychain support) and a step-by-step Mac guide |
 | [`windows/`](windows/README.md) | `get_token.ps1` (PowerShell token setup, Credential Manager) and a step-by-step Windows guide |
+| [`linux/`](linux/README.md) | `get_token.sh` (bash + curl token setup, desktop keyring via Secret Service) and a step-by-step Linux guide |
 | [`AGENTS.md`](AGENTS.md) | Pointer for other AI coding agents (Codex, Cursor, Copilot, ...) |
 
 Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup that needs no git (ZIP download, Keychain token, first run).
+
+Using Linux? Follow [`linux/GETTING_STARTED.md`](linux/GETTING_STARTED.md) (git clone or ZIP, keyring token, first run).
 
 Using a Windows PC? Follow [`windows/GETTING_STARTED.md`](windows/GETTING_STARTED.md), a step-by-step setup for Windows 10/11 that needs no git (ZIP download, Credential Manager token, first run).
 
@@ -36,7 +39,7 @@ The skill knows Track Rabbit, not how **your** organization runs it: how you nam
 The `trackrabbit` skill ships inside this repo (`.claude/skills/`), so there is nothing separate to install. Claude Code loads it on its own when you start `claude` from the repo root.
 
 1. Get the repo: `git clone https://github.com/thatotheritguy/trackrabbit-tools.git`, or download the [ZIP](https://github.com/thatotheritguy/trackrabbit-tools/archive/refs/heads/main.zip) and unzip it. Make sure the hidden `.claude` folder came along.
-2. Have Python 3 installed, and save your Track Rabbit token once: `python3 reports/get_token.py`, on a Mac `bash mac/get_token.sh --keychain`, or on Windows `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1` (on Windows run the Python tools with `py` or `python`, not `python3`). The skill runs the same scripts and reads the same token.
+2. Have Python 3 installed, and save your Track Rabbit token once: `python3 reports/get_token.py`, on a Mac `bash mac/get_token.sh --keychain`, on Linux `bash linux/get_token.sh`, or on Windows `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1` (on Windows run the Python tools with `py` or `python`, not `python3`). The skill runs the same scripts and reads the same token.
 3. Install Claude Code (https://claude.com/claude-code). On a Mac or Linux: `curl -fsSL https://claude.ai/install.sh | bash`. On Windows: `irm https://claude.ai/install.ps1 | iex` in PowerShell. Git for Windows is optional; without it Claude Code uses PowerShell.
 4. Start it from the repo root:
 
@@ -53,7 +56,7 @@ Don't copy the skill into `~/.claude/skills`. Its scripts use paths relative to 
 
 - **Read-only.** The skill and scripts only send GET requests unless you explicitly ask for a specific change.
 - **Nothing gets published** unless you tell it to publish that event. New events are created unpublished.
-- **Your token stays on your machine** (Keychain, Credential Manager or a local file), or in your Bitwarden Secrets Manager (`reports/get_token.py --bws <project-id>`). You type your Track Rabbit password into the token script yourself, never into the AI.
+- **Your token stays on your machine** (Keychain, Credential Manager, Linux keyring or a local file), or in your Bitwarden Secrets Manager (`reports/get_token.py --bws <project-id>`). You type your Track Rabbit password into the token script yourself, never into the AI.
 - **Pulled data is personal data.** Rosters and reports contain names, emails, addresses and payments. They go to `reports/data/`, which git ignores. Don't share them.
 
 The Track Rabbit API is broader than what Track Rabbit documents for organizations. Check with Track Rabbit before using write endpoints on your live organization.

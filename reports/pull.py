@@ -22,6 +22,7 @@ import csv
 import datetime as dt
 import json
 import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -36,7 +37,7 @@ BASES = {
 }
 PAGE_SIZE = 500
 TOKEN_FILE = os.path.expanduser("~/.config/trackrabbit/token")
-KEYCHAIN_SERVICE = "trackrabbit"  # macOS Keychain item / Windows Credential Manager target (mac/get_token.sh --keychain, windows/get_token.ps1)
+KEYCHAIN_SERVICE = "trackrabbit"  # macOS Keychain / Windows Credential Manager / Linux keyring entry (mac/, windows/, linux/get_token)
 
 
 def resolve_org(api, org=None):
@@ -55,7 +56,7 @@ def resolve_org(api, org=None):
 
 
 def load_token():
-    """TRACKRABBIT_API_KEY, else TOKEN_FILE, else the macOS Keychain or Windows Credential Manager; None if none is set."""
+    """TRACKRABBIT_API_KEY, else TOKEN_FILE, else the macOS Keychain, Windows Credential Manager or Linux keyring (Secret Service); None if none is set."""
     token = os.environ.get("TRACKRABBIT_API_KEY")
     if not token and os.path.exists(TOKEN_FILE):
         with open(TOKEN_FILE) as f:
@@ -66,6 +67,10 @@ def load_token():
         token = r.stdout.strip() if r.returncode == 0 else None
     if not token and sys.platform == "win32":
         token = read_wincred(KEYCHAIN_SERVICE)
+    if not token and sys.platform.startswith("linux") and shutil.which("secret-tool"):
+        r = subprocess.run(["secret-tool", "lookup", "service", KEYCHAIN_SERVICE],
+                           capture_output=True, text=True)
+        token = r.stdout.strip() if r.returncode == 0 else None
     return token or None
 
 
