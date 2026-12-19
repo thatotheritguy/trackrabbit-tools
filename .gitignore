@@ -1,0 +1,5 @@
+__pycache__/
+# Pulled data contains registrant names, emails, addresses and payments
+data/
+event-config/
+*.db
