@@ -25,14 +25,23 @@ Walk the user through these in order. One step at a time: say what the step is f
    - `No token`: go to step 3.
    - `Token was not accepted`: the saved token is wrong or deleted in Track Rabbit. Go to step 3 to make a new one.
 
-3. **Create the token.** The user runs this **themselves, in a separate terminal window** opened in the repo folder, because it asks for their Track Rabbit password. Never ask for the password, never run the script for them, and never have them paste the token into chat. Give the one command for their system:
+3. **Where to keep the token.** Ask the user which they want, in plain words:
+   - **This computer only (recommended for most people):** the token is stored in the computer's own password store (Keychain, Credential Manager, Linux keyring). Nothing else to install.
+   - **Bitwarden Secrets Manager:** one token shared by all their computers, kept in their Bitwarden project. For people who already use Bitwarden Secrets Manager or run the tools on several computers. Needs the `bws` CLI and a machine-account access token.
+
+   If they're unsure, suggest "this computer only". Either way, the user runs the token command **themselves, in a separate terminal window** opened in the repo folder, because it asks for their Track Rabbit password. Never ask for the password, never run it for them, never have them paste the token or any access token into chat. Explain: it logs in once, creates a personal API token named after the computer, and stores it; the password isn't kept.
+
+   **This computer only:** give the one command for their system:
    - macOS: `bash mac/get_token.sh --keychain`
    - Windows: `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1`
    - Linux desktop: `bash linux/get_token.sh` (needs `secret-tool`; on a server without a keyring add `--file`)
-   - Bitwarden Secrets Manager users: `python3 reports/get_token.py --bws <project-id>`, then they must quit and restart Claude Code as `bws run --project-id <project-id> -- claude` so the token reaches the scripts.
-   - **Token already in Bitwarden from another computer?** Don't create a new one (that replaces the token for every computer and leaves the old one active in Track Rabbit). Instead: install `bws`, set `BWS_ACCESS_TOKEN` (ideally this computer's own machine account with read access), and restart Claude Code as `bws run --project-id <project-id> -- claude`.
 
-   Explain: it logs in once, creates a personal API token named after the computer, and stores it in the system's password store; the password isn't kept. When they say it's done, run step 2 again.
+   When they say it's done, run step 2 again.
+
+   **Bitwarden Secrets Manager:** ask: **new setup** (no Track Rabbit token in Bitwarden yet) or **reuse** one already set up (the token is in Bitwarden from another computer)?
+   - **Reuse:** don't create a new one (that would replace the token for every computer and leave the old one active in Track Rabbit). Check `bws --version`; if missing, point them to the install row for their system in [reports/README.md](../../../reports/README.md#saving-the-token-to-bitwarden-secrets-manager). This computer needs a `BWS_ACCESS_TOKEN`, ideally its own machine account with read access to the project.
+   - **New setup:** check `bws --version`, and that `BWS_ACCESS_TOKEN` is set without printing it: `python3 -c "import os; print(bool(os.environ.get('BWS_ACCESS_TOKEN')))"` (Windows: `py`). It needs write access to the project. Ask for the project ID (`bws project list` shows names and IDs). Then the user runs, in their separate terminal where `BWS_ACCESS_TOKEN` is set: `python3 reports/get_token.py --bws <project-id>` (Windows: `py reports\get_token.py --bws <project-id>`).
+   - Both: the user then quits Claude Code and restarts it as `bws run --project-id <project-id> -- claude`, so the token reaches the scripts. After the restart, run step 2 again. Mention the "Using the token on several computers" section of reports/README.md for their other machines.
 
 4. **Organization.** From the `orgs` list: if their login administers one organization, confirm it by name; if several, ask which. Ask for a short name to use for it. Then run `scripts/event_config.py list --org <id>` and show the next few upcoming events so they can see it working.
 
