@@ -29,14 +29,15 @@ Using git? Run `git clone https://github.com/thatotheritguy/trackrabbit-tools.gi
 
 The skill knows Track Rabbit, not how **your** organization runs it: how you name and build events, your fees and late-fee cutoff, who gets credits, how you handle licenses and memberships. That comes from your SOPs (standard operating procedures).
 
-**Recommended:** keep your SOPs for event setup and other Track Rabbit procedures in online documents the AI can read, such as Google Docs, and use an AI tool that can open them.
+**Recommended:** keep your SOPs for event setup and other Track Rabbit procedures in online documents the AI can read, such as Google Docs or Word files in SharePoint/OneDrive (Microsoft 365), and use an AI tool that can open them.
 
 - The first time you use the skill, it asks for links to your SOP documents and offers to save them in `~/.config/trackrabbit/org.md` (template: [org.example.md](.claude/skills/trackrabbit/org.example.md)). That file is outside the repo, so updates don't wipe it.
 - It reads each document once and keeps a condensed **digest** in `~/.config/trackrabbit/sop-cache/`. On later tasks it only checks each doc's last-modified time (a small, cheap call) and re-reads a doc only when it has changed, or when the digest is older than 30 days. Changes to your SOPs are still picked up, without paying to re-read unchanged docs every session. Say "refresh our SOPs" to force a full re-read.
 - When it uses an SOP, it cites the doc and section for each step, so you can see what came from your SOP and what didn't.
-- **Claude Code:** connect Google Drive at claude.ai (**Settings > Connectors**), signed in with the same Claude account you use for Claude Code. Claude Code then has the connector too.
+- **Claude Code:** connect **Google Drive** or **Microsoft 365** at claude.ai (**Settings > Connectors**), signed in with the same Claude account you use for Claude Code. Claude Code then has the connector too.
+- **Microsoft 365:** shared SOPs in your organization's SharePoint need a work or school Microsoft account; a personal Microsoft account only reaches its own OneDrive. Paste the normal SharePoint/OneDrive link; Claude finds the file by name once and remembers it.
 - **ChatGPT:** connect Google Drive in ChatGPT's connector settings, if your plan has it.
-- The Google account you connect needs at least view access to the SOP docs.
+- The Google or Microsoft account you connect needs at least view access to the SOP docs.
 - No online SOPs? The skill still works from the API and what you tell it, and it says so when it's missing a procedure instead of guessing.
 
 ## Installing the Claude Code skill

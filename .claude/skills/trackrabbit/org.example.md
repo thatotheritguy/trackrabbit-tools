@@ -10,10 +10,11 @@ Copy to `~/.config/trackrabbit/org.md` (Windows: `%USERPROFILE%\.config\trackrab
 
 ## SOP documents
 
-Links the AI reads before anything procedural. It keeps a local digest of each and re-reads a doc only when it changes. One line each: link, then what it covers. Online docs the AI can read (Google Docs, web pages) work best.
+Links the AI reads before anything procedural. It keeps a local digest of each and re-reads a doc only when it changes. One line each: link, then what it covers. Online docs the AI can read (Google Docs, SharePoint/OneDrive Word files, web pages) work best.
 
 - https://docs.google.com/document/d/.../edit - event setup (race weekend, volunteers, license, membership)
 - https://docs.google.com/document/d/.../edit - late-fee cutoff and other dated changes
+- https://example.sharepoint.com/:w:/s/Club/... - roster, credits and refunds (Word file in SharePoint)
 
 SOP cache max age (optional, default 30 days): 30 days
 

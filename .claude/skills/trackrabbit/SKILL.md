@@ -45,9 +45,10 @@ Walk the user through these in order. One step at a time: say what the step is f
 
 4. **Organization.** From the `orgs` list: if their login administers one organization, confirm it by name; if several, ask which. Ask for a short name to use for it. Then run `scripts/event_config.py list --org <id>` and show the next few upcoming events so they can see it working.
 
-5. **SOP documents.** Explain that the skill knows Track Rabbit, not how *their* organization runs it, and that it follows their SOPs. Ask for links to whatever they have: event setup (race weekends, volunteer sign-ups, schools, license, membership), the late-fee cutoff and other dated changes, rosters/credits/refunds, anything else. Online docs the AI can read work best (Google Docs, web pages), because the live version is read every time.
+5. **SOP documents.** Explain that the skill knows Track Rabbit, not how *their* organization runs it, and that it follows their SOPs. Ask for links to whatever they have: event setup (race weekends, volunteer sign-ups, schools, license, membership), the late-fee cutoff and other dated changes, rosters/credits/refunds, anything else. Online docs the AI can read work best (Google Docs, Word files in SharePoint/OneDrive, web pages), because the live version is read every time.
    - **Open each link now** and confirm by its title, then read it once and write its digest (Step 1). Tell them later tasks use the digest and only re-read a doc when it has changed.
    - Google Doc won't open: Google Drive isn't connected or their account lacks access. Tell them to connect Google Drive at claude.ai **Settings > Connectors** (same Claude account), restart Claude Code, and make sure the Google account they connected can view the doc. Retry after.
+   - Microsoft 365 (SharePoint/OneDrive/Word Online link) won't open: Microsoft 365 isn't connected or their account lacks access. Tell them to connect **Microsoft 365** at claude.ai **Settings > Connectors** (same Claude account) with the Microsoft account that can open the file, restart Claude Code, then retry. Shared SOPs usually live in the organization's SharePoint, which needs a work or school account; a personal Microsoft account only reaches its own OneDrive.
    - None yet: fine. Say the skill will work from the API and what they tell it, and will ask rather than guess procedures. Suggest writing their SOPs into a Google Doc later.
 
 6. **Rules (optional).** Tell them the defaults: read-only, nothing published unless they say so, only events Claude created get edited. Ask if they want anything different for their org; most people keep the defaults.
@@ -63,9 +64,10 @@ Reading every SOP in full on every task is slow and costly, so keep a **digest**
 **Digest files:** `~/.config/trackrabbit/sop-cache/<short-name>.md`, one per SOP link in the org file. Each starts with:
 
 ```
-Source: <url>
+Source: <url as the user gave it>
+URI: <Microsoft 365 connector uri (file:///<driveId>/<itemId>), Microsoft 365 docs only>
 Title: <doc title>
-Doc modified: <modifiedTime from Drive, or "n/a" for web pages>
+Doc modified: <Drive modifiedTime, Microsoft 365 lastModifiedDateTime, or "n/a" for web pages>
 Digested: <YYYY-MM-DD>
 ```
 
@@ -75,13 +77,14 @@ The body is a condensed copy that keeps **every section heading** (for citations
 
 1. For each SOP, check whether it changed:
    - **Google Docs/Drive:** Drive `get_file_metadata` with `excludeContentSnippets: true` (without it the call returns a large content snippet). Compare `modifiedTime` with the digest's `Doc modified`.
+   - **Microsoft 365 (SharePoint, OneDrive, Word/PDF files):** the connector can't open web links (`https://...sharepoint.com/...`, `onedrive.live.com`, `1drv.ms`) directly. The first time, find the file with `sharepoint_search` using its file name as the query (narrow with `folderName` or `fileType` if needed), confirm the match with the user, and save its `uri` in the digest's `URI` line. To check for changes, run `sharepoint_search` for the exact file name (`limit` 5) and compare the matching `uri`'s `lastModifiedDateTime` with `Doc modified`; search results carry metadata only, not the whole file. If the uri no longer turns up (renamed or moved), search again and ask the user.
    - **Web pages:** no modified time; treat the digest as stale once it's older than the max age.
 2. **Unchanged** and the digest is younger than the max age (org file `SOP cache max age`, default 30 days): use the digest. Don't re-read the doc.
-3. **Changed, missing, or too old:** read the whole doc (Drive `read_file_content`; web pages: fetch), rewrite the digest, and tell the user: "<doc> changed since <old date>; refreshed", with a one-line summary of what changed.
+3. **Changed, missing, or too old:** read the whole doc (Drive `read_file_content`; Microsoft 365: `read_resource` on the saved `URI`, following its `startPage` footer until the last page; web pages: fetch), rewrite the digest, and tell the user: "<doc> changed since <old date>; refreshed", with a one-line summary of what changed.
 4. **Exact wording** needed (copying text into an event) and the digest doesn't have that block verbatim: read that part of the doc live.
 5. "Refresh our SOPs" (or similar): re-read every doc and rebuild all digests.
 
-If a doc can't be opened (no connector, no access): tell the user which one and ask them to connect Google Drive (claude.ai Settings > Connectors), share the doc with their account, or paste the relevant section. An existing digest may be used meanwhile, but say how old it is. **Never guess a procedure the SOP would define.** Where the SOP and a live event disagree, report the difference and ask.
+If a doc can't be opened (no connector, no access): tell the user which one and ask them to connect Google Drive or Microsoft 365 (claude.ai Settings > Connectors), share the doc with their account, or paste the relevant section. An existing digest may be used meanwhile, but say how old it is. **Never guess a procedure the SOP would define.** Where the SOP and a live event disagree, report the difference and ask.
 
 **Cite your sources.** When steps, rules or text come from an SOP, tag each one with where it came from, e.g. `(SOP: Event setup > Late-fee cutoff)`, and say once per answer whether you used the local digest (with the doc's last-modified date) or read the doc live. Mark anything not in the SOP as such, e.g. `(not in SOP: Track Rabbit default)`. If you can't point to an SOP section for a procedural step, say so instead of presenting it as the SOP.
 

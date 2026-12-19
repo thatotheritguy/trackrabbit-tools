@@ -22,6 +22,6 @@ Claude walks you through the rest: Python, your Track Rabbit token (one command 
 
 ---
 
-You need a Track Rabbit admin login and [Claude Code](https://claude.com/claude-code) (Windows: `irm https://claude.ai/install.ps1 | iex`, macOS/Linux: `curl -fsSL https://claude.ai/install.sh | bash`). If your SOPs are in Google Docs, connect Google Drive at claude.ai **Settings > Connectors** first.
+You need a Track Rabbit admin login and [Claude Code](https://claude.com/claude-code) (Windows: `irm https://claude.ai/install.ps1 | iex`, macOS/Linux: `curl -fsSL https://claude.ai/install.sh | bash`). If your SOPs are in Google Docs or SharePoint/OneDrive, connect Google Drive or Microsoft 365 at claude.ai **Settings > Connectors** first.
 
 Tested on Windows 11 and Linux; macOS not tested yet. Prefer doing it by hand? [Windows](windows/GETTING_STARTED.md), [Mac](mac/GETTING_STARTED.md), [Linux](linux/GETTING_STARTED.md) guides.
