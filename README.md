@@ -4,6 +4,8 @@ AI and reporting tools for organizations that run events on [Track Rabbit](https
 
 Unofficial community project, not affiliated with or endorsed by Track Rabbit.
 
+Built with AI: the code and docs were written with [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), directed and tested by a human against a real Track Rabbit organization. Review the scripts before you run them, as you would any code from the internet.
+
 | Folder | What it does |
 | --- | --- |
 | [`.claude/skills/trackrabbit/`](.claude/skills/trackrabbit/README.md) | Claude Code skill: Track Rabbit API map, read-only rules, and hooks that ask for and read your SOP documents. `event_config.py` shows any event's setup |
