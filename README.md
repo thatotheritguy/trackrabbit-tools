@@ -4,6 +4,8 @@ AI and reporting tools for organizations that run events on [Track Rabbit](https
 
 Unofficial community project, not affiliated with or endorsed by Track Rabbit.
 
+**Track Rabbit plan required.** These tools use the Track Rabbit API, and API access depends on your organization's Track Rabbit plan. Check with your Track Rabbit account representative that your plan includes API access, and ask them about the API itself: what's supported, usage limits, and what you may change through it.
+
 Built with AI: the code and docs were written with [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), directed and tested by a human against a real Track Rabbit organization. Review the scripts before you run them, as you would any code from the internet.
 
 | Folder | What it does |
@@ -65,7 +67,7 @@ Don't copy the skill into `~/.claude/skills`. Its scripts use paths relative to 
 - **Your token stays on your machine** (Keychain, Credential Manager, Linux keyring or a local file), or in your Bitwarden Secrets Manager (`reports/get_token.py --bws <project-id>`; see [reports/README.md](reports/README.md#saving-the-token-to-bitwarden-secrets-manager), tested on Windows and Linux, not yet macOS; one token can serve all your computers). You type your Track Rabbit password into the token script yourself, never into the AI.
 - **Pulled data is personal data.** Rosters and reports contain names, emails, addresses and payments. They go to `reports/data/`, which git ignores. Don't share them.
 
-The Track Rabbit API is broader than what Track Rabbit documents for organizations. Check with Track Rabbit before using write endpoints on your live organization.
+The Track Rabbit API is broader than what Track Rabbit documents for organizations. Check with your Track Rabbit account representative before using write endpoints on your live organization.
 
 ## Using it with ChatGPT
 

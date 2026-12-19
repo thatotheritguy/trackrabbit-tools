@@ -8,6 +8,7 @@ Your organization's own procedures (how you build an event, your late-fee cutoff
 
 - A PC running Windows 10 or 11.
 - Your own **Track Rabbit login** with admin access to your organization.
+- A **Track Rabbit plan that includes API access**. Check with your Track Rabbit account representative; they can also answer questions about the API.
 
 ## 1. Download the tools
 

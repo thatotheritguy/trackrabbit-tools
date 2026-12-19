@@ -8,6 +8,7 @@ Your organization's own procedures (how you build an event, your late-fee cutoff
 
 - A Linux desktop with a keyring (GNOME Keyring or KWallet; most desktops have one). On a headless server, use `--file` in step 2.
 - Your own **Track Rabbit login** with admin access to your organization.
+- A **Track Rabbit plan that includes API access**. Check with your Track Rabbit account representative; they can also answer questions about the API.
 - `curl`, `python3` (3.9 or newer) and `secret-tool`. Install whatever is missing:
 
   ```sh
