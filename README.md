@@ -90,4 +90,6 @@ Never paste your Track Rabbit token or password into ChatGPT, and never upload a
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[Apache License 2.0](LICENSE). You're free to use, modify and share this, including in forks and your own projects, as long as you keep the attribution: include the [NOTICE](NOTICE) file (credit to [thatotheritguy](https://github.com/thatotheritguy) and a link to this repo) with any copy or derivative you distribute, and mark files you changed.
+
+Releases before 2026-12-19 (commit `b974c3b` and earlier) were published under the MIT License.
