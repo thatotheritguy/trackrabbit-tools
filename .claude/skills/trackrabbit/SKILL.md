@@ -46,7 +46,7 @@ Walk the user through these in order. One step at a time: say what the step is f
 4. **Organization.** From the `orgs` list: if their login administers one organization, confirm it by name; if several, ask which. Ask for a short name to use for it. Then run `scripts/event_config.py list --org <id>` and show the next few upcoming events so they can see it working.
 
 5. **SOP documents.** Explain that the skill knows Track Rabbit, not how *their* organization runs it, and that it follows their SOPs. Ask for links to whatever they have: event setup (race weekends, volunteer sign-ups, schools, license, membership), the late-fee cutoff and other dated changes, rosters/credits/refunds, anything else. Online docs the AI can read work best (Google Docs, web pages), because the live version is read every time.
-   - **Open each link now** (step 1 below) and confirm by its title.
+   - **Open each link now** and confirm by its title, then read it once and write its digest (Step 1). Tell them later tasks use the digest and only re-read a doc when it has changed.
    - Google Doc won't open: Google Drive isn't connected or their account lacks access. Tell them to connect Google Drive at claude.ai **Settings > Connectors** (same Claude account), restart Claude Code, and make sure the Google account they connected can view the doc. Retry after.
    - None yet: fine. Say the skill will work from the API and what they tell it, and will ask rather than guess procedures. Suggest writing their SOPs into a Google Doc later.
 
@@ -56,14 +56,34 @@ Walk the user through these in order. One step at a time: say what the step is f
 
 8. **Done.** Summarize what's set up and suggest a first prompt, e.g. "list our upcoming events" or "check next month's event against our SOP".
 
-## Step 1: read the SOPs live
+## Step 1: SOPs - local digest, refreshed when the doc changes
 
-For anything procedural (how to build, review or change an event), read the linked SOP documents **at the start of the task, every time**. Don't rely on memory or an old copy: SOPs change.
+Reading every SOP in full on every task is slow and costly, so keep a **digest** of each one locally and re-read a doc only when it has changed.
 
-- Google Docs/Drive: use the Google Drive or Google Docs connector (Drive `read_file_content` for text).
-- Public web pages: fetch them.
-- If a document can't be opened (no connector, no access), tell the user which one and ask them to connect Google Drive (claude.ai Settings > Connectors), share the doc with their account, or paste the relevant section. **Never guess a procedure the SOP would define.**
-- Where the SOP and a live event disagree, report the difference and ask. Don't pick one silently.
+**Digest files:** `~/.config/trackrabbit/sop-cache/<short-name>.md`, one per SOP link in the org file. Each starts with:
+
+```
+Source: <url>
+Title: <doc title>
+Doc modified: <modifiedTime from Drive, or "n/a" for web pages>
+Digested: <YYYY-MM-DD>
+```
+
+The body is a condensed copy that keeps **every section heading** (for citations), every procedure step and click-path, all dates, fees, deadlines and rules, and **standard text blocks verbatim** (wording that gets pasted into events). Leave out tables of contents, screenshots and old revision history.
+
+**For any procedural task** (building, reviewing or changing an event, dated changes, credits, licenses, ...):
+
+1. For each SOP, check whether it changed:
+   - **Google Docs/Drive:** Drive `get_file_metadata` with `excludeContentSnippets: true` (without it the call returns a large content snippet). Compare `modifiedTime` with the digest's `Doc modified`.
+   - **Web pages:** no modified time; treat the digest as stale once it's older than the max age.
+2. **Unchanged** and the digest is younger than the max age (org file `SOP cache max age`, default 30 days): use the digest. Don't re-read the doc.
+3. **Changed, missing, or too old:** read the whole doc (Drive `read_file_content`; web pages: fetch), rewrite the digest, and tell the user: "<doc> changed since <old date>; refreshed", with a one-line summary of what changed.
+4. **Exact wording** needed (copying text into an event) and the digest doesn't have that block verbatim: read that part of the doc live.
+5. "Refresh our SOPs" (or similar): re-read every doc and rebuild all digests.
+
+If a doc can't be opened (no connector, no access): tell the user which one and ask them to connect Google Drive (claude.ai Settings > Connectors), share the doc with their account, or paste the relevant section. An existing digest may be used meanwhile, but say how old it is. **Never guess a procedure the SOP would define.** Where the SOP and a live event disagree, report the difference and ask.
+
+**Cite your sources.** When steps, rules or text come from an SOP, tag each one with where it came from, e.g. `(SOP: Event setup > Late-fee cutoff)`, and say once per answer whether you used the local digest (with the doc's last-modified date) or read the doc live. Mark anything not in the SOP as such, e.g. `(not in SOP: Track Rabbit default)`. If you can't point to an SOP section for a procedural step, say so instead of presenting it as the SOP.
 
 ## Hard rule: READ ONLY by default
 

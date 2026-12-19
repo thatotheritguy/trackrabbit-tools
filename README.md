@@ -32,7 +32,8 @@ The skill knows Track Rabbit, not how **your** organization runs it: how you nam
 **Recommended:** keep your SOPs for event setup and other Track Rabbit procedures in online documents the AI can read, such as Google Docs, and use an AI tool that can open them.
 
 - The first time you use the skill, it asks for links to your SOP documents and offers to save them in `~/.config/trackrabbit/org.md` (template: [org.example.md](.claude/skills/trackrabbit/org.example.md)). That file is outside the repo, so updates don't wipe it.
-- After that it reads the **live** documents at the start of every task, so changes to your SOPs are picked up right away. No copies to keep in sync.
+- It reads each document once and keeps a condensed **digest** in `~/.config/trackrabbit/sop-cache/`. On later tasks it only checks each doc's last-modified time (a small, cheap call) and re-reads a doc only when it has changed, or when the digest is older than 30 days. Changes to your SOPs are still picked up, without paying to re-read unchanged docs every session. Say "refresh our SOPs" to force a full re-read.
+- When it uses an SOP, it cites the doc and section for each step, so you can see what came from your SOP and what didn't.
 - **Claude Code:** connect Google Drive at claude.ai (**Settings > Connectors**), signed in with the same Claude account you use for Claude Code. Claude Code then has the connector too.
 - **ChatGPT:** connect Google Drive in ChatGPT's connector settings, if your plan has it.
 - The Google account you connect needs at least view access to the SOP docs.
