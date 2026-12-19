@@ -11,7 +11,7 @@ This skill works for any Track Rabbit organization. It knows the API and has rea
 
 Read `~/.config/trackrabbit/org.md` (on Windows `%USERPROFILE%\.config\trackrabbit\org.md`). It lives outside the repo so it survives updates. Its format is [org.example.md](org.example.md).
 
-- **File missing, or the user asks to set up / says it's their first time:** run **First-time setup** below before the task.
+- **File missing, or the user asks to set up ("set up this skill", "setup", "get started") or says it's their first time:** run **First-time setup** below before the task.
 - **File present but no SOP links:** ask once per task for SOP links (setup step 5), then continue. If they have none, continue without and say so.
 
 ## First-time setup

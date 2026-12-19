@@ -15,7 +15,7 @@ Built with AI: the code and docs were written with [Claude Code](https://claude.
 | [`linux/`](linux/README.md) | `get_token.sh` (bash + curl token setup, desktop keyring via Secret Service) and a step-by-step Linux guide |
 | [`AGENTS.md`](AGENTS.md) | Pointer for other AI coding agents (Codex, Cursor, Copilot, ...) |
 
-**New here? Start with [QUICKSTART.md](QUICKSTART.md)**: install Claude Code, say "set up the skill", and Claude walks you through the rest in about 10 minutes (tested on Windows and Linux; macOS not yet).
+**Quick start:** clone or download, `cd` into the folder, run `claude`, and say **"set up this skill"**. Claude walks you through the rest. Details: [QUICKSTART.md](QUICKSTART.md).
 
 Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup for macOS that needs no git (ZIP download, Keychain token, first run).
 
@@ -52,7 +52,7 @@ The `trackrabbit` skill ships inside this repo (`.claude/skills/`), so there is 
    claude
    ```
 
-5. Say **"set up the skill"**. Claude walks you through first-time setup: checks Python, has you create your token (you type your password in your own terminal, never in the chat), finds your organization, collects your SOP links and checks it can open them, then saves your org file. You can even skip step 2 and let Claude guide you through it.
+5. Say **"set up this skill"**. Claude walks you through first-time setup: checks Python, has you create your token (you type your password in your own terminal, never in the chat), finds your organization, collects your SOP links and checks it can open them, then saves your org file. You can even skip step 2 and let Claude guide you through it.
 
 Don't copy the skill into `~/.claude/skills`. Its scripts use paths relative to this repo, so it only works when Claude runs from the repo root. Example prompts and ground rules: [skill README](.claude/skills/trackrabbit/README.md).
 
