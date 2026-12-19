@@ -20,15 +20,25 @@ On a Mac, or without Python, use [`../mac/get_token.sh`](../mac/README.md) inste
 
 ## Saving the token to Bitwarden Secrets Manager
 
-If you use [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/), store the token there instead of in a file:
+If you use [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/), `get_token.py --bws` stores the token there instead of on disk. It creates the secret `TRACKRABBIT_API_KEY` in the project you name, or updates it if it already exists, so rerunning never makes a duplicate. `--bws-key NAME` picks a different secret name. The tools then get the token from `bws run`, which sets `TRACKRABBIT_API_KEY` for them.
 
-```sh
-export BWS_ACCESS_TOKEN=...            # machine account with write access to the project
-./get_token.py --bws <project-id>      # creates (or updates) the secret TRACKRABBIT_API_KEY
-bws run --project-id <project-id> -- python pull.py --start 2026-01-01 --end 2027-01-01
-```
+You need:
+- Python 3 and the **`bws` CLI** on your PATH (only `get_token.py` has `--bws`; the no-Python scripts in `mac/`, `linux/` and `windows/` don't).
+- **`BWS_ACCESS_TOKEN`** set to a machine-account access token with **write** access to the project.
 
-Needs the `bws` CLI. `--bws-key NAME` picks a different secret name. Rerunning updates the existing secret instead of making a duplicate. The token is never printed, but `bws` only accepts it as a command-line argument, so it is briefly visible in the process list to admins on a shared machine.
+| System | Install `bws` | Save the token | Run the tools | Tested |
+|---|---|---|---|---|
+| Windows | `winget install Bitwarden.BWS` | `py reports\get_token.py --bws <project-id>` | `bws run --project-id <project-id> -- py reports\pull.py --start 2026-01-01 --end 2027-01-01` | Yes, with a stand-in for `bws`; not yet against a real Bitwarden project |
+| macOS | Download from [Bitwarden's releases](https://github.com/bitwarden/sdk-sm/releases) and put `bws` on your PATH | `python3 reports/get_token.py --bws <project-id>` | `bws run --project-id <project-id> -- python3 reports/pull.py --start 2026-01-01 --end 2027-01-01` | **Untested** |
+| Linux | Download from [Bitwarden's releases](https://github.com/bitwarden/sdk-sm/releases) and put `bws` on your PATH | `python3 reports/get_token.py --bws <project-id>` | `bws run --project-id <project-id> -- python3 reports/pull.py --start 2026-01-01 --end 2027-01-01` | **Untested** |
+
+Setting `BWS_ACCESS_TOKEN`: `export BWS_ACCESS_TOKEN=...` (macOS/Linux) or `$env:BWS_ACCESS_TOKEN = '...'` (PowerShell). Don't leave it in your shell history or a dotfile in plain text: load it from your OS keychain or keyring instead.
+
+Notes:
+- The token is never printed (the script captures `bws` output, which includes the value). But `bws` only accepts the value as a command-line argument, so it is briefly visible in the process list to admins on a shared machine.
+- On macOS and Linux, `bws run` passes everything after `--` to `sh -c` as one string. Simple commands like the ones above work; for pipes or nested quotes, put the command in a script file and run that.
+- Read the token through `bws run`, not `bws secret get`, which prints the value.
+- The skill uses the same token: start `claude` under `bws run --project-id <project-id> -- claude` so `TRACKRABBIT_API_KEY` is set for the scripts it runs.
 
 ## Output
 

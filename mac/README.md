@@ -24,6 +24,7 @@ The tools look for the token in this order: the `TRACKRABBIT_API_KEY` env var, t
 
 - **Keychain (`--keychain`)**: encrypted and unlocked when you log in. `pull.py` and `event_config.py` find it automatically. To use it by hand: `TRACKRABBIT_API_KEY=$(security find-generic-password -s trackrabbit -w) …`. Remove it with `security delete-generic-password -s trackrabbit`.
 - **File**: plaintext but chmod 600 (only your user can read it). Fine on a laptop with FileVault.
+- **Bitwarden Secrets Manager**: `python3 reports/get_token.py --bws <project-id>`, then run the tools under `bws run`. See [reports/README.md](../reports/README.md#saving-the-token-to-bitwarden-secrets-manager). **Untested on macOS.**
 - **Your own password manager** (1Password `op read`, Bitwarden `bw get password`, ...): set `TRACKRABBIT_API_KEY` from it when you run the tools.
 
 Tokens are personal: each person runs `get_token.sh` with their own Track Rabbit login. Never share one. A token has the same rights as your login. If one leaks, delete it in Track Rabbit and run `get_token.sh` again.
