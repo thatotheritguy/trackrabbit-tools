@@ -26,6 +26,8 @@ You need:
 - Python 3 and the **`bws` CLI** on your PATH (only `get_token.py` has `--bws`; the no-Python scripts in `mac/`, `linux/` and `windows/` don't).
 - **`BWS_ACCESS_TOKEN`** set to a machine-account access token with **write** access to the project.
 
+> **Don't run `get_token.py --bws` on a shared computer** (one where other people have their own logins, such as a shared server). `bws` only accepts the secret value as a command-line argument, so while it runs, other logged-in users can see your Track Rabbit token in the process list. Run it on your own computer; other machines can then read the secret with `bws run` safely.
+
 | System | Install `bws` | Save the token | Run the tools | Tested |
 |---|---|---|---|---|
 | Windows | `winget install Bitwarden.BWS` | `py reports\get_token.py --bws <project-id>` | `bws run --project-id <project-id> -- py reports\pull.py --start 2026-01-01 --end 2027-01-01` | **Yes** |
