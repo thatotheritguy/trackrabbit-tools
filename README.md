@@ -17,15 +17,17 @@ Built with AI: the code and docs were written with [Claude Code](https://claude.
 | [`linux/`](linux/README.md) | `get_token.sh` (bash + curl token setup, desktop keyring via Secret Service) and a step-by-step Linux guide |
 | [`AGENTS.md`](AGENTS.md) | Pointer for other AI coding agents (Codex, Cursor, Copilot, ...) |
 
-**Quick start:** clone or download, `cd` into the folder, run `claude`, and say **"set up this skill"**. Claude walks you through the rest. Details: [QUICKSTART.md](QUICKSTART.md).
+## Quick start
 
-Using a Mac? Follow [`mac/GETTING_STARTED.md`](mac/GETTING_STARTED.md), a step-by-step setup for macOS that needs no git (ZIP download, Keychain token, first run).
+You need a Track Rabbit admin login on a plan with API access, Python 3, and [Claude Code](https://claude.com/claude-code) (Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`; Mac/Linux: `curl -fsSL https://claude.ai/install.sh | bash`).
 
-Using a Windows PC? Follow [`windows/GETTING_STARTED.md`](windows/GETTING_STARTED.md), a step-by-step setup for Windows 10/11 that needs no git (ZIP download, Credential Manager token, first run).
+1. **Get it:** `git clone https://github.com/thatotheritguy/trackrabbit-tools.git`, or download the [ZIP](https://github.com/thatotheritguy/trackrabbit-tools/archive/refs/heads/main.zip) and unzip it (folder `trackrabbit-tools-main`).
+2. **Open it:** `cd trackrabbit-tools`, then run `claude`.
+3. **Say "set up this skill".** Claude walks you through your token (you type your password in your own terminal, never in the chat), your organization, and your SOP links. Then try "list our upcoming events".
 
-Using Linux? Follow [`linux/GETTING_STARTED.md`](linux/GETTING_STARTED.md), a step-by-step setup for Linux desktops and servers that needs no git (ZIP download, keyring token, first run).
+Update with `git pull` (or a fresh ZIP). Prefer doing it by hand? Step-by-step guides: [Windows](windows/GETTING_STARTED.md), [Mac](mac/GETTING_STARTED.md), [Linux](linux/GETTING_STARTED.md). Tested on Windows 11 and Linux; macOS not yet.
 
-Using git? Run `git clone https://github.com/thatotheritguy/trackrabbit-tools.git`, then follow your system's guide above, skipping the ZIP download (git clone, token, first run). Update with `git pull`.
+Always start `claude` from the repo root, and don't copy the skill into `~/.claude/skills`: its scripts use paths relative to this repo. Example prompts and ground rules: [skill README](.claude/skills/trackrabbit/README.md).
 
 ## Keep your SOPs in online docs the AI can read
 
@@ -42,24 +44,6 @@ The skill knows Track Rabbit, not how **your** organization runs it: how you nam
 - The Google or Microsoft account you connect needs at least view access to the SOP docs.
 - No online SOPs? The skill still works from the API and what you tell it, and it says so when it's missing a procedure instead of guessing.
 
-## Installing the Claude Code skill
-
-The `trackrabbit` skill ships inside this repo (`.claude/skills/`), so there is nothing separate to install. Claude Code loads it on its own when you start `claude` from the repo root.
-
-1. Get the repo: `git clone https://github.com/thatotheritguy/trackrabbit-tools.git`, or download the [ZIP](https://github.com/thatotheritguy/trackrabbit-tools/archive/refs/heads/main.zip) and unzip it. Make sure the hidden `.claude` folder came along.
-2. Have Python 3 installed, and save your Track Rabbit token once: `python3 reports/get_token.py`, on a Mac `bash mac/get_token.sh --keychain`, on Linux `bash linux/get_token.sh`, or on Windows `powershell -ExecutionPolicy Bypass -File windows\get_token.ps1` (on Windows run the Python tools with `py` or `python`, not `python3`). The skill runs the same scripts and reads the same token.
-3. Install Claude Code (https://claude.com/claude-code). On a Mac or Linux: `curl -fsSL https://claude.ai/install.sh | bash`. On Windows: `irm https://claude.ai/install.ps1 | iex` in PowerShell. Git for Windows is optional; without it Claude Code uses PowerShell.
-4. Start it from the repo root:
-
-   ```sh
-   cd trackrabbit-tools     # or trackrabbit-tools-main for the ZIP
-   claude
-   ```
-
-5. Say **"set up this skill"**. Claude walks you through first-time setup: checks Python, has you create your token (you type your password in your own terminal, never in the chat), finds your organization, collects your SOP links and checks it can open them, then saves your org file. You can even skip step 2 and let Claude guide you through it.
-
-Don't copy the skill into `~/.claude/skills`. Its scripts use paths relative to this repo, so it only works when Claude runs from the repo root. Example prompts and ground rules: [skill README](.claude/skills/trackrabbit/README.md).
-
 ## Safety defaults
 
 - **Read-only.** The skill and scripts only send GET requests unless you explicitly ask for a specific change.
@@ -75,7 +59,7 @@ The Track Rabbit API is broader than what Track Rabbit documents for organizatio
 
 Codex is OpenAI's coding agent, included with ChatGPT plans. It reads [`AGENTS.md`](AGENTS.md), which points it to the skill and its rules.
 
-1. Do steps 1 and 2 above.
+1. Get the repo (Quick start step 1) and save your token: `python3 reports/get_token.py` (Windows: `py reports\get_token.py`), or your system's `get_token` script.
 2. Install the Codex CLI: `npm install -g @openai/codex`, then sign in with your ChatGPT account.
 3. Run `codex` from the repo root and use the same prompts as in the [skill README](.claude/skills/trackrabbit/README.md).
 
